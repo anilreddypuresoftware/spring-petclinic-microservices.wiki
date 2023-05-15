@@ -93,3 +93,40 @@ Now open the services in the local browser using the ec2 instance IP and port on
 | Eureka Server| http://```ec2 instance IP```:8761 |
 
 # 2. Features
+
+### 2.1.  Spring petclinic
+
+Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple, but powerful database-oriented applications. This service runs on port ```8080``` and can be accessed using this ```http://<ec2-instance-IP>:8080``` URL on your local browser.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/4f1ccea0-f879-4431-b5f8-7b22f22e9bee.png width=75%>
+
+To register in this spring petclinic we need to fill the details as mentioned below.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/d95e2cac-a6d2-47a6-8301-4082538af297.png width=75%>
+
+After adding the owner information we need to add the pets information and the fill the details of pets as pets name, pets Birth Date, type of pet etc..
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/3130bc80-0e3d-471e-bb1c-7de6dfdad604.png width=75%>
+
+Veterinarians care for the health of animals and work to protect public health. They diagnose, treat, and research medical conditions and diseases of pets, livestock, and other animals.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0d13fa88-7be0-4a45-9d36-05d5ac20b55d.png width=75%>
+
+### 2.2.  Spring Cloud Config Server
+
+Spring Cloud Config is Spring's client/server approach for storing and serving distributed configurations across multiple applications and environments.
+This configuration store is ideally versioned under Git version control and can be modified at application runtime. By this server we are able to access the reference manual Spring Cloud Config. This service runs on port ```8888``` and can be accessed using this ```http://<ec2-instance-IP>:8888``` URL on your local browser.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/f614841e-4696-4502-bfa9-9c4a14290ed2.png width=75%>
+
+### 2.3.  Tracing Server (Zipkin)
+
+Zipkin is a Java-based distributed tracing system to collect and look up data from distributed systems. Too many things could happen when a request to an HTTP application is made. A request could include a call to a database engine, to a cache server, or any other dependency like another microservice. This service runs on port ```9411``` and can be accessed using this ```http://<ec2-instance-IP>:9411``` URL on your local browser.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/7c301b73-93e1-46f1-8491-ffd69d167b67.png width=75%>
+
+
+
+
+
+ 
