@@ -125,8 +125,85 @@ Zipkin is a Java-based distributed tracing system to collect and look up data fr
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/7c301b73-93e1-46f1-8491-ffd69d167b67.png width=75%>
 
+### 2.4. Eureka Server 
 
+Eureka Server is an application that holds the information about all client-service applications. Eureka Server is also known as Discovery Server. This service runs on port ```8761``` and can be accessed using this ```http://<ec2-instance-IP>:8761``` URL on your local browser.
 
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/06873555-426c-4ea5-9491-c380aeb29831.png width=75%>
 
+Every Micro service will register into the Eureka server and Eureka server knows all the client applications running on each port and IP address.
 
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e4eaa17d-ddec-4e8d-bb32-ff3e98616f36.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/b13e9e76-d388-4378-835b-f329d598ee8a.png width=75%>
+
+### 2.5.  Grafana Dashboards
+
+Grafana is a multi-platform open source analytics and interactive visualization web application. It provides charts, graphs, and alerts for the web when connected to supported data sources. It can be easily installed using Docker or Docker Compose. This service runs on port ```3000``` and can be accessed using this ```http://<ec2-instance-IP>:3000``` URL on your local browser.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0738004c-0361-4b05-aadd-8af3b94f0370.png width=75%>
+
+Grafana dashboard supports multiple panels in a single grid. we can visualize results from multiple data sources simultaneously.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/fdc1ac1b-d3de-4f73-b10e-79726536dcf9.png width=75%>
+
+Grafana allows us to query, visualize, alert on, and understand your metrics no matter where they are stored. Create, explore, and share beautiful dashboards with your team and foster a data-driven culture.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0cac1917-0a48-4a95-95bc-98eba5cb58f3.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/1585c9a9-68cf-4621-946e-ac992242de74.png width=75%>
+
+### 2.6. Prometheus 
+
+Prometheus is an open-source systems monitoring and alerting toolkit. It collects and stores its metrics as time series data, i.e. metrics information is stored with the timestamp at which it was recorded, alongside optional key-value pairs called labels. This service runs on port ```9091``` and can be accessed using this ```http://<ec2-instance-IP>:9091``` URL on your local browser.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/6d679b35-8ebf-48e6-b9ad-001814ba2807.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e94b0753-c794-4e7c-9c8d-7cfc20f5c792.png width=75%>
+
+The below mentioned are the Runtime, Build Information of working directory and targets of endpoints.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/433c69b6-0ebc-4ca3-8464-61f4a018f0d1.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/f293638f-8506-4aa5-8128-b0232d63f3d1.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/af15ecab-729f-4b76-90ec-0c9577ce1182.png width=75%>
+
+### 2.7.  Spring Boot Admin Server
+
+Spring Boot Admin is a web application, used for managing and monitoring Spring Boot applications. This service runs on port ```8080```. We can access the Spring Boot Admin server dashboard by entering this ```http://<ec2-instance-IP>:9090``` URL on your local browser . In the dashboard, you will see the first registered application, your Spring Boot Admin server.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e92722f3-09af-4a09-b673-2012fb485a66.png width=75%>
+
+Spring Boot Admin Server is an application used to manage and monitor Microservice application. Admin server is the central point from where you can configure, Monitor and manage all resources of a domain.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0bf2dae5-7e03-496c-b948-36d2289f5bef.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/c05420c6-9cd3-4335-a0b6-a73f46570517.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/05478801-01a7-4926-8496-d21a37472133.png width=75%>
  
+### 2.8.  API-GATEWAY Server
+
+API Gateway acts as a "front door" for applications to access data, business logic, or functionality from your backend services, such as workloads running on Amazon Elastic Compute Cloud (Amazon EC2). By default spring boot application starts on port number ```9090```.But actual port number is ```8080```.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/c5dc8deb-396f-41fe-ad28-9b9757cdfc69.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/af44740b-fbab-436b-9dea-7c738ccb6549.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/df66b737-1952-480e-949d-49c2058539dc.png width=75%>
+
+### 2.9.  CUSTOMERS-SERVICE
+
+Spring boot service component is defined as a class file that includes the Service annotation and allows developers to add business functionalities. By default spring boot application starts on port number ```9090```. But actual port number is ```8081```.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/06ef84cd-0737-4001-a096-168b0e56ca6d.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/1ee99cfe-cacf-497e-9a77-2f422b55f83e.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e350b67e-ae8c-4d06-8b06-babea380d1a3.png width=75%>
+
+### 2.10. VETS-SERVICE
+
+Vets service provide care for animals in veterinary hospitals. carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. But actual port number is ```8083```.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/90acf0fc-0615-4b9b-a694-2a75240861a1.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/ce479a74-a6b4-4491-b120-245eb0a2fa8d.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/96c09b9b-6e55-4936-a489-e492295b316a.png width=75%>
+
+2.11.  VISITS-SERVICE
+
+Visit services may include, but are not limited to, lodging, camp- grounds, food service, merchandising, tours, recreational activities, guiding, transportation, and equipment rental. By default spring boot application starts on port number ```9090```. BUt actual port number is ```8082```.
+
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/b80940cb-4c01-486c-87e5-9bc2a27d7c44.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/f2e6b8ab-748d-455f-835d-17946a6dbbe0.png width=75%>
+<img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e2a649ee-f362-4f31-8e84-b86041ae2e57.png width=75%>
