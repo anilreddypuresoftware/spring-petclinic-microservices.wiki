@@ -1,5 +1,5 @@
 ##  1. Quick Setup
-The Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple, but powerful database-oriented applications. Spring-petclinic-microservices can be set up by using three methods one by using the docker-compose method, to start services locally without using docker and  by running the script. To set up the services on AWS instances make changes as mentioned below: -
+The Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple, but powerful database-oriented applications. Spring-petclinic-microservices can be set up by using three methods one by using the docker-compose method, to start services locally without using docker and  by running the script. To set up the services on AWS instances make changes as mentioned below:
 
 **1.** **First clone the repository**
 ```
@@ -91,7 +91,7 @@ Spring PetClinic is a sample application designed to show how the Spring stack c
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/4f1ccea0-f879-4431-b5f8-7b22f22e9bee.png width=75%>
 
-To register in this spring petclinic we need to fill the details as mentioned below.
+To register in this spring petclinic we need to fill the details as mentioned below:
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/d95e2cac-a6d2-47a6-8301-4082538af297.png width=75%>
 
@@ -158,13 +158,13 @@ Spring Boot Admin is a web application, used for managing and monitoring Spring 
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e92722f3-09af-4a09-b673-2012fb485a66.png width=75%>
 
-Spring Boot Admin Server is an application used to manage and monitor Microservice application. Admin server is the central point from where you can configure, Monitor and manage all resources of a domain.
+Spring Boot Admin Server is an application used to manage and monitor microservice application. Admin server is the central point from where you can configure, Monitor and manage all resources of a domain.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0bf2dae5-7e03-496c-b948-36d2289f5bef.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/c05420c6-9cd3-4335-a0b6-a73f46570517.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/05478801-01a7-4926-8496-d21a37472133.png width=75%>
  
-### 2.8.  API-GATEWAY Server
+### 2.8.  API-Gateway Server
 
 API Gateway acts as a "front door" for applications to access data, business logic, or functionality from your backend services, such as workloads running on Amazon Elastic Compute Cloud (Amazon EC2). By default spring boot application starts on port number ```9090```.
 
@@ -172,7 +172,7 @@ API Gateway acts as a "front door" for applications to access data, business log
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/af44740b-fbab-436b-9dea-7c738ccb6549.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/df66b737-1952-480e-949d-49c2058539dc.png width=75%>
 
-### 2.9.  CUSTOMERS-SERVICE
+### 2.9.  Customers-Service
 
 Spring boot service component is defined as a class file that includes the Service annotation and allows developers to add business functionalities. By default spring boot application starts on port number ```9090```.
 
@@ -180,7 +180,7 @@ Spring boot service component is defined as a class file that includes the Servi
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/1ee99cfe-cacf-497e-9a77-2f422b55f83e.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e350b67e-ae8c-4d06-8b06-babea380d1a3.png width=75%>
 
-### 2.10. VETS-SERVICE
+### 2.10. Vets-Service
 
 Vets service provide care for animals in veterinary hospitals. Carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. 
 
@@ -188,7 +188,7 @@ Vets service provide care for animals in veterinary hospitals. Carry out regular
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/ce479a74-a6b4-4491-b120-245eb0a2fa8d.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/96c09b9b-6e55-4936-a489-e492295b316a.png width=75%>
 
-### 2.11.  VISITS-SERVICE
+### 2.11.  Visits-Service
 
 Visit services may include, but are not limited to, lodging, camp- grounds, food service, tours, recreational activities, guiding, transportation, and equipment rental. By default spring boot application starts on port number ```9090```.
 
