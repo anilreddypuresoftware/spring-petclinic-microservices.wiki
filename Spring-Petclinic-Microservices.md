@@ -17,12 +17,11 @@ The Spring PetClinic is a sample application designed to show how the Spring sta
   cd spring-petclinic-config-server
   ../mvnw spring-boot:run
   ````
-  **NOTE**:- Please note that supporting services (Config and Discovery Server) must be started before any other application (Customers, Vets, Visits and API). Startup of Tracing server, Admin server, Grafana and Prometheus is optional. 
+  **NOTE**:- Please note that supporting services (Config and Discovery Server) must be started before any other application (Customers, Vets, Visits and API). Starting Tracing server, Admin server, Grafana and Prometheus is optional. 
 
 - **Starting services locally with docker-compose and Java**
 
-  To deploy the services locally with docker-compose and Java first we need to run the script files to compile the package. Run below mentioned command 
-  to install the dependencies and deploy the services.
+  To deploy the services locally with docker-compose and Java first we need to run the script files to compile the package. Run the command mentioned below to install the dependencies and deploy the services.
   ``` 
   cd script
   ./run_all.sh 
@@ -31,7 +30,7 @@ The Spring PetClinic is a sample application designed to show how the Spring sta
 - **Starting services locally with docker-compose**
 
   To deploy the services using docker-compose first we need to install docker and docker-compose. We have to build images by executing ```./mvnw clean 
-  install -P buildDocker``` from a project root. Once images are ready, you can start them with a single command docker-compose up. Run the below- 
+  install -P buildDocker``` from project root. Once images are ready, you can start them with a single command ```docker-compose up```. Run the below- 
   mentioned command to install docker and deploy the services.
     ```
     apt install docker.io docker-compose -y 
@@ -96,7 +95,7 @@ To register in this spring petclinic we need to fill the details as mentioned be
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/d95e2cac-a6d2-47a6-8301-4082538af297.png width=75%>
 
-After adding the owner information, we need to add the pet's information and the fill the details of pet's as pet's name, pet's Birth Date, type of pet etc..
+After adding the owner information, we need to add the pet's information and fill the details of pet's as pet's name, pet's birth date, type of pet etc.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/3130bc80-0e3d-471e-bb1c-7de6dfdad604.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0d13fa88-7be0-4a45-9d36-05d5ac20b55d.png width=75%>
@@ -183,7 +182,7 @@ Spring boot service component is defined as a class file that includes the Servi
 
 ### 2.10. VETS-SERVICE
 
-Vets service provide care for animals in veterinary hospitals. carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. 
+Vets service provide care for animals in veterinary hospitals. Carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. 
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/90acf0fc-0615-4b9b-a694-2a75240861a1.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/ce479a74-a6b4-4491-b120-245eb0a2fa8d.png width=75%>
