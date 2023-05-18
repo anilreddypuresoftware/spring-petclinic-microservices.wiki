@@ -1,31 +1,23 @@
-# 1.Quick Setup
-The Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple, but powerful database-oriented applications. spring-petclinic-microservices can be set up by using three methods one by using the docker-compose method,to start services locally without using docker and  by running the script. To set up the services on AWS instances make some changes to make it work on AWS instances. Changes are mentioned below: -
+##  1. Quick Setup
+The Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple, but powerful database-oriented applications. Spring-petclinic-microservices can be set up by using three methods one by using the docker-compose method, to start services locally without using docker and  by running the script. To set up the services on AWS instances make changes as mentioned below: -
 
-### 1. First clone the repository
+**1.** **First clone the repository**
 ```
 # git clone https://github.com/spring-petclinic/spring-petclinic-microservices.git                                                                          
 # cd spring-petclinic-microservices/
 ````
-### 2. Change local host to AWS instance IP from these files mentioned below  
-```
-# vim spring-petclinic-admin-server/src/main/resources/application.yml
-# vim spring-petclinic-api-gateway/src/main/resources/application.yml
-# vim spring-petclinic-customers-service/src/main/resources/application.yml
-# vim spring-petclinic-discovery-server/src/main/resources/application.yml
-# vim spring-petclinic-vets-service/src/main/resources/application.yml
-# vim spring-petclinic-visits-service/src/main/resources/application.yml
-````
-### 3. Now deploy the services
+
+**2.** **Now deploy the services**
 
 - **Starting services locally without Docker**                                                                                                          
 
   To deploy the services locally without docker we have to start individual microservices from their own sub-directories. Run below mentioned command 
-  individually for all microservices and deploy the services.
+  individually for all microservices to deploy the services.
   ```  
   cd spring-petclinic-config-server
   ../mvnw spring-boot:run
   ````
-  **NOTE**:- Please note that supporting services (Config and Discovery Server) must be started before any other application (Customers, Vets, Visits and API).Startup of Tracing server, Admin server, Grafana and Prometheus is optional. 
+  **NOTE**:- Please note that supporting services (Config and Discovery Server) must be started before any other application (Customers, Vets, Visits and API). Startup of Tracing server, Admin server, Grafana and Prometheus is optional. 
 
 - **Starting services locally with docker-compose and Java**
 
@@ -38,7 +30,7 @@ The Spring PetClinic is a sample application designed to show how the Spring sta
 
 - **Starting services locally with docker-compose**
 
-  To deploy the services using docker-compose first we need to install docker and docker-compose. we have to build images by executing ```./mvnw clean 
+  To deploy the services using docker-compose first we need to install docker and docker-compose. We have to build images by executing ```./mvnw clean 
   install -P buildDocker``` from a project root. Once images are ready, you can start them with a single command docker-compose up. Run the below- 
   mentioned command to install docker and deploy the services.
     ```
@@ -81,7 +73,7 @@ The Spring PetClinic is a sample application designed to show how the Spring sta
     ```
   - Now check the UI on your local browser with ```https://<Any worker node IP>:<port number of any service>```. 
  
-Now open the services in the local browser using the ec2 instance IP and port on which the services are running**
+**Now open the services in the local browser using the ec2 instance IP and port on which the services are running**
 | Services | URL |
 | ------------- |:-------------:|
 | Spring petclinic| http://```ec2 instance IP```:8080 |
@@ -92,7 +84,7 @@ Now open the services in the local browser using the ec2 instance IP and port on
 | Prometheus| http://```ec2 instance IP```:9091
 | Eureka Server| http://```ec2 instance IP```:8761 |
 
-# 2. Features
+##  2. Features
 
 ### 2.1.  Spring petclinic
 
@@ -104,12 +96,9 @@ To register in this spring petclinic we need to fill the details as mentioned be
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/d95e2cac-a6d2-47a6-8301-4082538af297.png width=75%>
 
-After adding the owner information we need to add the pets information and the fill the details of pets as pets name, pets Birth Date, type of pet etc..
+After adding the owner information, we need to add the pet's information and the fill the details of pet's as pet's name, pet's Birth Date, type of pet etc..
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/3130bc80-0e3d-471e-bb1c-7de6dfdad604.png width=75%>
-
-Veterinarians care for the health of animals and work to protect public health. They diagnose, treat, and research medical conditions and diseases of pets, livestock, and other animals.
-
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0d13fa88-7be0-4a45-9d36-05d5ac20b55d.png width=75%>
 
 ### 2.2.  Spring Cloud Config Server
@@ -142,7 +131,7 @@ Grafana is a multi-platform open source analytics and interactive visualization 
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/0738004c-0361-4b05-aadd-8af3b94f0370.png width=75%>
 
-Grafana dashboard supports multiple panels in a single grid. we can visualize results from multiple data sources simultaneously.
+Grafana dashboard supports multiple panels in a single grid. We can visualize results from multiple data sources simultaneously.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/fdc1ac1b-d3de-4f73-b10e-79726536dcf9.png width=75%>
 
@@ -178,7 +167,7 @@ Spring Boot Admin Server is an application used to manage and monitor Microservi
  
 ### 2.8.  API-GATEWAY Server
 
-API Gateway acts as a "front door" for applications to access data, business logic, or functionality from your backend services, such as workloads running on Amazon Elastic Compute Cloud (Amazon EC2). By default spring boot application starts on port number ```9090```.But actual port number is ```8080```.
+API Gateway acts as a "front door" for applications to access data, business logic, or functionality from your backend services, such as workloads running on Amazon Elastic Compute Cloud (Amazon EC2). By default spring boot application starts on port number ```9090```.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/c5dc8deb-396f-41fe-ad28-9b9757cdfc69.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/af44740b-fbab-436b-9dea-7c738ccb6549.png width=75%>
@@ -186,7 +175,7 @@ API Gateway acts as a "front door" for applications to access data, business log
 
 ### 2.9.  CUSTOMERS-SERVICE
 
-Spring boot service component is defined as a class file that includes the Service annotation and allows developers to add business functionalities. By default spring boot application starts on port number ```9090```. But actual port number is ```8081```.
+Spring boot service component is defined as a class file that includes the Service annotation and allows developers to add business functionalities. By default spring boot application starts on port number ```9090```.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/06ef84cd-0737-4001-a096-168b0e56ca6d.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/1ee99cfe-cacf-497e-9a77-2f422b55f83e.png width=75%>
@@ -194,15 +183,15 @@ Spring boot service component is defined as a class file that includes the Servi
 
 ### 2.10. VETS-SERVICE
 
-Vets service provide care for animals in veterinary hospitals. carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. But actual port number is ```8083```.
+Vets service provide care for animals in veterinary hospitals. carry out regular health checks and give vaccinations. By default spring boot application starts on port number ```9090```. 
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/90acf0fc-0615-4b9b-a694-2a75240861a1.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/ce479a74-a6b4-4491-b120-245eb0a2fa8d.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/96c09b9b-6e55-4936-a489-e492295b316a.png width=75%>
 
-2.11.  VISITS-SERVICE
+### 2.11.  VISITS-SERVICE
 
-Visit services may include, but are not limited to, lodging, camp- grounds, food service, merchandising, tours, recreational activities, guiding, transportation, and equipment rental. By default spring boot application starts on port number ```9090```. BUt actual port number is ```8082```.
+Visit services may include, but are not limited to, lodging, camp- grounds, food service, tours, recreational activities, guiding, transportation, and equipment rental. By default spring boot application starts on port number ```9090```.
 
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/b80940cb-4c01-486c-87e5-9bc2a27d7c44.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/f2e6b8ab-748d-455f-835d-17946a6dbbe0.png width=75%>
