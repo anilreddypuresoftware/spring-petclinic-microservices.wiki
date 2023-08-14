@@ -195,3 +195,107 @@ Visit services may include, but are not limited to, lodging, camp- grounds, food
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/b80940cb-4c01-486c-87e5-9bc2a27d7c44.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/f2e6b8ab-748d-455f-835d-17946a6dbbe0.png width=75%>
 <img src=https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e2a649ee-f362-4f31-8e84-b86041ae2e57.png width=75%>
+
+
+## 3. Performance Testing using Locust.io
+
+To run the locust first we need to install some dependencies to run the script. Please run the below mentioned commands to install the dependencies.
+
+```
+# sudo apt install python3-locust
+# pip3 install locust
+# pip3 install faker
+```
+### 3.1. Creating Multiple fake users using locust
+
+First, we need to create a python file that will store the host IP and the number of users which we want to create. Please use the below mentioned command to create a file. Make sure to put the ec2 instance IP in the host.
+
+```
+# cat <<EOF> environmentVariable.py
+host = "<EC2 Instance IP>"
+user = 20
+EOF
+```
+Now create a python script that will create users. Please use the below mentioned script to create a python file with the name ```locustfile.py```.
+
+```
+from locust import HttpUser, task, constant, TaskSet, between
+
+from faker import Faker
+
+from random import randint,choice
+import json
+import os.path
+import time
+import response
+
+fake = Faker()
+
+seconds = time.time()
+
+
+class UserBehavior(TaskSet):
+
+    @task
+    def home_page(self):
+        with self.client.get("/#!/welcome",catch_response=True) as response:
+            if response.status_code == 200:
+                response.success()
+                print(f"home page")
+
+    @task
+    def vets_page(self):
+        with self.client.get("/api/vet/vets",catch_response=True)  as response:
+            if response.status_code == 200:
+                response.success()
+                print(f"vets page")
+
+    @task
+    def pets_page(self):
+        with self.client.get("/api/customer/petTypes",catch_response=True) as response:
+            if response.status_code == 200:
+                response.success()
+                print(f"pets page")
+
+    @task
+    def owner_page(self):
+        with self.client.get("/api/customer/owners",catch_response=True) as response:
+           if response.status_code == 200:
+                response.success()
+                print(f"owners page successfull")
+
+                @task
+                def add_pet(self):
+                      random_owner=choice(response.json())
+                      owner_ID=random_owner["id"]
+                      headers= {"Content-Type": "application/json"}
+                      pet=str(randint(1,6))
+                      data_pet={"id":0,"name":fake.first_name(),"birthDate":"2023-05-23T18:30:00.000Z","typeId":pet}
+                      with self.client.post("/api/customer/owners/"+str(owner_ID)+"/pets", json=data_pet,headers=headers,catch_response=True) as response1:
+                          print(f"Pet registed successfully")
+                add_pet(self)
+
+    @task
+    def user_creation(self):
+       headers= {"Content-Type": "application/json"}
+       data={"firstName": fake.first_name(),
+            "lastName":  fake.last_name(),
+            "address": fake.address(),
+            "city": fake.city(),
+            "telephone": 909029209023
+                    }
+       with self.client.post("/api/customer/owners", json=data,headers=headers,catch_response=True) as response:
+             print(f"user created")
+
+class WebsiteUser(HttpUser):
+        tasks = [UserBehavior]
+        wait_time = constant(1)
+        host = "http://<ec2 instance ip>:<port no>"
+```
+
+To run the script use below mentioned command to run the script.
+
+```# locust -f signUP.py```
+
+The service will open at port ```8089```. To view the locust open this ```http://<EC2-Instance IP>:8089``` URL in your local browser.
+
