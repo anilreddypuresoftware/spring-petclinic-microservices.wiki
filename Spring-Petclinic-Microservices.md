@@ -299,3 +299,12 @@ To run the script use below mentioned command to run the script.
 
 The service will open at port ```8089```. To view the locust open this ```http://<EC2-Instance IP>:8089``` URL in your local browser.
 
+<img src =https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/3fe51b2e-a288-4fac-a569-419d5234b15b.png width=75%>
+
+For this test, we have set the number of users as 100 and the swan rate to 20 you can also increase or decrease the value to change the load. After setting up the vales click on “Start swarming”. This will start the locust script.
+
+<img src =https://github.com/anilreddypuresoftware/spring-petclinic-microservices/assets/92432529/e4d8c165-fde3-44c4-a033-ebb404abd1cf.png width=75%>
+
+This UI is showing the results of load/performance testing of the Lakeside.
+
+To stop the test click on stop or ```ctrl+c``` in the terminal in with locust service running.
